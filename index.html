@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xonra — Genre Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --card-hover: #1c1c28;
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #f0eeff;
+    --text-sub: #9896b8;
+    --text-muted: #5c5a7a;
+    --accent: #7c6ef5;
+    --accent-glow: rgba(124,110,245,0.18);
+    --accent-2: #e45fe4;
+    --success: #3ecf8e;
+    --warn: #f5a623;
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'Space Mono', monospace;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1rem, 4vw, 3rem);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 12px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo-dot {
+    width: 28px; height: 28px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-dot svg { width: 16px; height: 16px; fill: white; }
+  .header-twitter {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 5px;
+    transition: color 0.15s;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .header-twitter:hover { color: var(--accent); border-color: rgba(124,110,245,0.4); }
+  .header-twitter svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+  .count-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 3rem 0 4rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: var(--text-sub);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+
+  /* ── INPUT PANEL ── */
+  .input-panel {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .input-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .input-row {
+    display: flex;
+    gap: 10px;
+  }
+  .url-input {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 0 14px;
+    height: 44px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .url-input::placeholder { color: var(--text-muted); }
+  .url-input:focus { border-color: var(--accent); }
+
+  .analyze-btn {
+    height: 44px;
+    padding: 0 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s, transform 0.1s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .analyze-btn:hover { opacity: 0.88; }
+  .analyze-btn:active { transform: scale(0.98); }
+  .analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .analyze-btn svg { width: 16px; height: 16px; fill: none; stroke: white; stroke-width: 2; }
+
+  .input-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap;
+  }
+  .url-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--text-sub);
+  }
+
+  /* ── LOADING ── */
+  #loading {
+    display: none;
+    text-align: center;
+    padding: 3rem 0;
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-steps {
+    font-size: 13px;
+    color: var(--text-sub);
+    font-family: var(--mono);
+  }
+  .step-line {
+    opacity: 0;
+    transition: opacity 0.4s;
+    margin-top: 4px;
+  }
+  .step-line.active { opacity: 1; color: var(--accent); }
+  .step-line.done { opacity: 0.5; color: var(--success); }
+
+  /* ── ERROR ── */
+  #error-box {
+    background: rgba(220,60,60,0.08);
+    border: 1px solid rgba(220,60,60,0.25);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    color: #ff7c7c;
+    font-size: 13px;
+    max-width: 640px;
+    margin: 1rem auto;
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #error-box svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; fill: #ff7c7c; }
+
+  /* ── GRID ── */
+  #grid { display: none; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .section-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── ARTIST CARD ── */
+  .artist-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.4s ease both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .artist-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  .artist-card:hover { border-color: var(--border-strong); background: var(--card-hover); transform: translateY(-2px); }
+  .artist-card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 1rem;
+  }
+
+  .avatar {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    color: white;
+    position: relative;
+  }
+
+  .card-title-block { flex: 1; min-width: 0; }
+  .artist-name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+  .artist-channel {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .yt-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s;
+  }
+  .yt-link:hover { color: var(--accent); }
+  .yt-link svg { width: 11px; height: 11px; }
+
+  /* GENRE BADGE */
+  .genre-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+  .genre-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* CONFIDENCE BAR */
+  .confidence-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+  .confidence-bar-track {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .confidence-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* SUB-GENRES */
+  .sub-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .sub-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--text-sub);
+    letter-spacing: 0.02em;
+  }
+
+  /* DESCRIPTION */
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.55;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  /* CARD SOURCE */
+  .card-source {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .card-source svg { width: 11px; height: 11px; opacity: 0.5; }
+
+  /* ── GENRE COLORS ── */
+  .genre-electronic   { background: rgba(100,120,255,0.12); color: #90a0ff; }
+  .genre-electronic .genre-dot, .bar-electronic { background: #90a0ff; }
+  .avatar-electronic  { background: linear-gradient(135deg, #3040c0, #7080ff); }
+
+  .genre-hiphop       { background: rgba(230,120,50,0.12); color: #ff9a50; }
+  .genre-hiphop .genre-dot, .bar-hiphop { background: #ff9a50; }
+  .avatar-hiphop      { background: linear-gradient(135deg, #c05010, #ff8030); }
+
+  .genre-pop          { background: rgba(230,70,180,0.12); color: #f070d0; }
+  .genre-pop .genre-dot, .bar-pop { background: #f070d0; }
+  .avatar-pop         { background: linear-gradient(135deg, #a02090, #e050c0); }
+
+  .genre-rock         { background: rgba(200,50,50,0.12); color: #f07070; }
+  .genre-rock .genre-dot, .bar-rock { background: #f07070; }
+  .avatar-rock        { background: linear-gradient(135deg, #901020, #d04050); }
+
+  .genre-jazz         { background: rgba(180,140,50,0.12); color: #d4a840; }
+  .genre-jazz .genre-dot, .bar-jazz { background: #d4a840; }
+  .avatar-jazz        { background: linear-gradient(135deg, #806010, #c09020); }
+
+  .genre-classical    { background: rgba(60,180,170,0.12); color: #50d0c8; }
+  .genre-classical .genre-dot, .bar-classical { background: #50d0c8; }
+  .avatar-classical   { background: linear-gradient(135deg, #107070, #30b0a8); }
+
+  .genre-rnb          { background: rgba(140,60,200,0.12); color: #c078f0; }
+  .genre-rnb .genre-dot, .bar-rnb { background: #c078f0; }
+  .avatar-rnb         { background: linear-gradient(135deg, #601890, #a040d0); }
+
+  .genre-country      { background: rgba(160,120,60,0.12); color: #c89840; }
+  .genre-country .genre-dot, .bar-country { background: #c89840; }
+  .avatar-country     { background: linear-gradient(135deg, #705020, #b08030); }
+
+  .genre-metal        { background: rgba(100,100,120,0.12); color: #a0a0c0; }
+  .genre-metal .genre-dot, .bar-metal { background: #a0a0c0; }
+  .avatar-metal       { background: linear-gradient(135deg, #303048, #606080); }
+
+  .genre-folk         { background: rgba(80,140,80,0.12); color: #70c070; }
+  .genre-folk .genre-dot, .bar-folk { background: #70c070; }
+  .avatar-folk        { background: linear-gradient(135deg, #205020, #409040); }
+
+  .genre-default      { background: rgba(124,110,245,0.1); color: var(--accent); }
+  .genre-default .genre-dot, .bar-default { background: var(--accent); }
+  .avatar-default     { background: linear-gradient(135deg, #3020a0, #6050d0); }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 5rem 0;
+    color: var(--text-muted);
+  }
+  .empty-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 1rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.5;
+  }
+  .empty-icon svg { width: 28px; height: 28px; fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+  .empty-state p { max-width: 280px; margin: 0.5rem auto 0; font-size: 14px; }
+
+  /* ── CLEAR BTN ── */
+  .clear-btn {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-family: var(--font);
+    font-size: 12px;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .clear-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* ── GENRE REFERENCE SECTION ── */
+  .genre-reference {
+    margin-top: 5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+  }
+  .genre-ref-header {
+    margin-bottom: 2rem;
+  }
+  .genre-ref-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  .genre-ref-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  /* GENRE TREE */
+  .genre-tree {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 3rem;
+  }
+  .genre-tree-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .genre-tree-head {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .genre-tree-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .genre-tree-name {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+  .genre-tree-body {
+    padding: 10px 16px 14px;
+  }
+  .sub-group {
+    margin-top: 8px;
+  }
+  .sub-group-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .sub-group-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sub-group-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    cursor: default;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .sub-group-tag:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* RELATIONSHIP TABLE */
+  .rel-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    color: var(--text-sub);
+  }
+  .rel-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+  .rel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .rel-table thead th {
+    background: rgba(255,255,255,0.03);
+    padding: 10px 16px;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .rel-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .rel-table tbody tr:last-child { border-bottom: none; }
+  .rel-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+  .rel-table td {
+    padding: 10px 16px;
+    vertical-align: top;
+  }
+  .rel-table td:first-child {
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .rel-table td:last-child {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-style: italic;
+  }
+  .rel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .rel-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+  }
+
+  /* ── CONTACT SECTION ── */
+  .contact-section {
+    margin-top: 4rem;
+    border-top: 1px solid var(--border);
+    padding-top: 3rem;
+    padding-bottom: 1rem;
+  }
+  .contact-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+  }
+  .contact-section > p {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+    margin-bottom: 1.5rem;
+  }
+  .contact-cards {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    min-width: 200px;
+  }
+  .contact-card:hover { border-color: var(--border-strong); background: var(--card-hover); transform: translateY(-2px); }
+  .contact-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 18px; height: 18px; }
+  .contact-icon.twitter { background: rgba(29,155,240,0.15); }
+  .contact-icon.twitter svg { fill: #1d9bf0; }
+  .contact-icon.email { background: rgba(124,110,245,0.12); }
+  .contact-icon.email svg { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .contact-label { font-size: 11px; color: var(--text-muted); font-family: var(--mono); }
+  .contact-value { font-size: 13px; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+    margin-top: 4rem;
+  }
+  footer a { color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 500px) {
+    .input-row { flex-direction: column; }
+    .analyze-btn { width: 100%; justify-content: center; }
+    .cards { grid-template-columns: 1fr; }
+    h1 { font-size: 2rem; }
+    .genre-tree { grid-template-columns: 1fr; }
+    .contact-cards { flex-direction: column; }
+    .contact-card { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-dot">
+        <svg viewBox="0 0 16 16"><path d="M8 2C4.686 2 2 4.686 2 8s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6zm0 2.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm0 7c-1.5 0-2.825-.7-3.7-1.8.02-.9 1.85-1.4 3.7-1.4 1.845 0 3.675.5 3.7 1.4-.875 1.1-2.2 1.8-3.7 1.8z"/></svg>
+      </div>
+      xonra
+    </a>
+    <a class="header-twitter" href="https://twitter.com/xonra4human" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zM17.083 20.75h1.833L7.084 4.126H5.117L17.083 20.75z"/></svg>
+      @xonra4human
+    </a>
+    <span id="count-display" class="count-pill" style="display:none">0 artists</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">YouTube × Genre Analysis</div>
+    <h1>Discover the <span>dominant genre</span><br>behind any artist</h1>
+    <p>Paste a YouTube video or playlist link and we'll analyze the artist's sonic identity to reveal their primary genre and sub-styles.</p>
+
+    <div class="input-panel">
+      <label class="input-label" for="url-input">YouTube URL</label>
+      <div class="input-row">
+        <input id="url-input" class="url-input" type="url"
+          placeholder="https://youtube.com/watch?v=..." />
+        <button class="analyze-btn" id="analyze-btn" onclick="analyze()">
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.636 3.636l1.06 1.06M11.304 11.304l1.06 1.06M3.636 12.364l1.06-1.06M11.304 4.696l1.06-1.06"/></svg>
+          Analyze
+        </button>
+      </div>
+      <div class="input-hint">
+        Accepts:
+        <span class="url-tag">youtube.com/watch?v=</span>
+        <span class="url-tag">youtu.be/</span>
+        <span class="url-tag">/playlist?list=</span>
+        <span class="url-tag">/@channel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div id="error-box" role="alert">
+    <svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 3.5v4m0 2v.5"/></svg>
+    <span id="error-msg"></span>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loading" role="status" aria-label="Analyzing">
+    <div class="spinner"></div>
+    <div class="loading-steps">
+      <div class="step-line" id="step1">→ Parsing YouTube URL…</div>
+      <div class="step-line" id="step2">→ Extracting artist &amp; video metadata…</div>
+      <div class="step-line" id="step3">→ Scanning channel &amp; comments signals…</div>
+      <div class="step-line" id="step4">→ Classifying dominant genre…</div>
+      <div class="step-line" id="step5">→ Building artist profile…</div>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div id="grid">
+    <div class="section-header">
+      <span class="section-title">Artist Profiles</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span id="grid-meta" class="section-meta"></span>
+        <button class="clear-btn" onclick="clearAll()">Clear all</button>
+      </div>
+    </div>
+    <div class="cards" id="cards-container"></div>
+  </div>
+
+  <!-- EMPTY -->
+  <div id="empty" class="empty-state">
+    <div class="empty-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 19V6l12-3v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12 0a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+    </div>
+    <strong>No artists yet</strong>
+    <p>Add a YouTube link above to get started.</p>
+  </div>
+
+  <!-- ── GENRE REFERENCE ── -->
+  <div class="genre-reference">
+    <div class="genre-ref-header">
+      <h2>Genre hierarchy</h2>
+      <p>Browse main genres, sub-genres, and deep sub-styles</p>
+    </div>
+
+    <div class="genre-tree" id="genre-tree-container"></div>
+
+    <!-- RELATIONSHIP TABLE -->
+    <div class="rel-section">
+      <h3>Genre relationships</h3>
+      <div class="rel-table-wrap">
+        <table class="rel-table">
+          <thead>
+            <tr>
+              <th>Genre</th>
+              <th>Similar / overlapping</th>
+              <th>Commonly blended with</th>
+              <th>Vibe</th>
+            </tr>
+          </thead>
+          <tbody id="rel-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONTACT ── -->
+  <div class="contact-section">
+    <h2>Contact</h2>
+    <p>reach out on twitter or by email</p>
+    <div class="contact-cards">
+      <a class="contact-card" href="https://twitter.com/xonra4human" target="_blank" rel="noopener">
+        <div class="contact-icon twitter">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zM17.083 20.75h1.833L7.084 4.126H5.117L17.083 20.75z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Twitter / X</div>
+          <div class="contact-value">@xonra4human</div>
+        </div>
+      </a>
+      <a class="contact-card" href="mailto:humanxonra@gmail.com">
+        <div class="contact-icon email">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">humanxonra@gmail.com</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  xonra genre showcase &mdash;
+  <a href="https://twitter.com/xonra4human" target="_blank" rel="noopener">@xonra4human</a>
+  &mdash; analysis via youtube metadata &amp; semantic reasoning
+</footer>
+
+<script>
+/* ── GENRE HIERARCHY DATA ── */
+const GENRE_HIERARCHY = [
+  {
+    key: 'electronic', label: 'Electronic', color: '#90a0ff',
+    subGroups: [
+      { label: 'House', tags: ['Deep House', 'Tech House', 'Progressive House', 'Melodic House', 'Afro House', 'Soulful House'] },
+      { label: 'Techno', tags: ['Industrial Techno', 'Minimal Techno', 'Dark Techno', 'Detroit Techno'] },
+      { label: 'Drum & Bass', tags: ['Liquid DnB', 'Neurofunk', 'Jump Up', 'Jungle', 'Halftime'] },
+      { label: 'Ambient / IDM', tags: ['Ambient Techno', 'Glitch', 'Downtempo', 'Drone', 'Electroacoustic'] },
+      { label: 'Other', tags: ['Trance', 'Dubstep', 'Future Bass', 'Garage', 'UK Bass', 'Breakbeat'] },
+    ]
+  },
+  {
+    key: 'hiphop', label: 'Hip-Hop', color: '#ff9a50',
+    subGroups: [
+      { label: 'Rap', tags: ['Trap', 'Drill', 'Mumble Rap', 'Cloud Rap', 'Gangsta Rap'] },
+      { label: 'Conscious', tags: ['Boom Bap', 'Jazz Rap', 'Political Hip-Hop', 'Lyrical Rap'] },
+      { label: 'Regional', tags: ['East Coast', 'West Coast', 'Southern Rap', 'Midwest Rap', 'UK Drill'] },
+      { label: 'Hybrid', tags: ['Emo Rap', 'Lo-Fi Hip-Hop', 'Phonk', 'Hyperpop', 'Alternative Rap'] },
+    ]
+  },
+  {
+    key: 'pop', label: 'Pop', color: '#f070d0',
+    subGroups: [
+      { label: 'Mainstream', tags: ['Synth-Pop', 'Dance-Pop', 'Electropop', 'Teen Pop', 'Bubblegum Pop'] },
+      { label: 'Alternative', tags: ['Indie Pop', 'Art Pop', 'Chamber Pop', 'Dream Pop', 'Hyperpop'] },
+      { label: 'Fusion', tags: ['K-Pop', 'J-Pop', 'Latin Pop', 'Baroque Pop', 'Folk Pop'] },
+    ]
+  },
+  {
+    key: 'rock', label: 'Rock', color: '#f07070',
+    subGroups: [
+      { label: 'Alternative', tags: ['Alternative Rock', 'Indie Rock', 'Grunge', 'Post-Grunge', 'Shoegaze'] },
+      { label: 'Progressive', tags: ['Post-Rock', 'Progressive Rock', 'Art Rock', 'Krautrock', 'Math Rock'] },
+      { label: 'Classic', tags: ['Classic Rock', 'Psychedelic Rock', 'Blues Rock', 'Glam Rock', 'Punk Rock'] },
+      { label: 'Modern', tags: ['Emo', 'Post-Punk Revival', 'Noise Rock', 'Stoner Rock', 'Sadcore'] },
+    ]
+  },
+  {
+    key: 'jazz', label: 'Jazz', color: '#d4a840',
+    subGroups: [
+      { label: 'Traditional', tags: ['Bebop', 'Swing', 'Cool Jazz', 'Hard Bop', 'Dixieland'] },
+      { label: 'Modern', tags: ['Free Jazz', 'Modal Jazz', 'Avant-Garde', 'Acid Jazz', 'Nu-Jazz'] },
+      { label: 'Fusion', tags: ['Jazz Fusion', 'Jazz-Rock', 'Latin Jazz', 'Smooth Jazz', 'Neo-Soul Jazz'] },
+    ]
+  },
+  {
+    key: 'classical', label: 'Classical', color: '#50d0c8',
+    subGroups: [
+      { label: 'Historical', tags: ['Baroque', 'Romantic', 'Classical Period', 'Renaissance', 'Medieval'] },
+      { label: 'Modern', tags: ['Contemporary Classical', 'Minimalism', 'Serialism', 'Spectral Music'] },
+      { label: 'Neo', tags: ['Neo-Classical', 'Orchestral', 'Chamber Music', 'Post-Minimal', 'Cinematic Classical'] },
+    ]
+  },
+  {
+    key: 'rnb', label: 'R&B / Soul', color: '#c078f0',
+    subGroups: [
+      { label: 'Classic', tags: ['Soul', 'Motown', 'Funk', 'Gospel', 'Rhythm & Blues'] },
+      { label: 'Contemporary', tags: ['Neo-Soul', 'Contemporary R&B', 'PBR&B', 'Alternative R&B', 'Quiet Storm'] },
+      { label: 'Fusion', tags: ['New Jack Swing', 'Trap Soul', 'Afrobeats R&B', 'Indie Soul'] },
+    ]
+  },
+  {
+    key: 'country', label: 'Country', color: '#c89840',
+    subGroups: [
+      { label: 'Traditional', tags: ['Classic Country', 'Honky Tonk', 'Bluegrass', 'Western', 'Americana'] },
+      { label: 'Modern', tags: ['Country Pop', 'Bro-Country', 'Outlaw Country', 'Country Rock', 'Alt-Country'] },
+      { label: 'Regional', tags: ['Texas Country', 'Southern Gospel', 'Cajun', 'Zydeco'] },
+    ]
+  },
+  {
+    key: 'metal', label: 'Metal', color: '#a0a0c0',
+    subGroups: [
+      { label: 'Classic', tags: ['Heavy Metal', 'Thrash Metal', 'Speed Metal', 'NWOBHM', 'Doom Metal'] },
+      { label: 'Extreme', tags: ['Death Metal', 'Black Metal', 'Brutal Death Metal', 'Grindcore', 'Deathcore'] },
+      { label: 'Melodic', tags: ['Power Metal', 'Melodic Death Metal', 'Symphonic Metal', 'Progressive Metal', 'Folk Metal'] },
+      { label: 'Modern', tags: ['Metalcore', 'Nu-Metal', 'Post-Metal', 'Djent', 'Mathcore'] },
+    ]
+  },
+  {
+    key: 'folk', label: 'Folk', color: '#70c070',
+    subGroups: [
+      { label: 'Traditional', tags: ['Traditional Folk', 'Celtic', 'Appalachian', 'Nordic Folk', 'World Folk'] },
+      { label: 'Modern', tags: ['Indie Folk', 'Folk Rock', 'Freak Folk', 'Psychedelic Folk', 'Anti-Folk'] },
+      { label: 'Fusion', tags: ['Folk Pop', 'Folk Metal', 'Folktronica', 'Singer-Songwriter', 'Neo-Folk'] },
+    ]
+  },
+];
+
+/* RELATIONSHIP TABLE DATA */
+const GENRE_RELATIONS = [
+  { genre: 'House', similar: ['Tech House', 'Deep House', 'Progressive House'], blends: ['Techno', 'Garage', 'R&B'], vibe: 'groove-driven, 4/4 kick, hypnotic' },
+  { genre: 'Drum & Bass', similar: ['Jungle', 'Breakbeat', 'Halftime'], blends: ['Techno', 'Hip-Hop', 'Dubstep'], vibe: 'fast breakbeats, heavy bass, complex rhythms' },
+  { genre: 'Techno', similar: ['Industrial', 'EBM', 'Minimal Techno'], blends: ['House', 'IDM', 'Dark Ambient'], vibe: 'mechanical, repetitive, raw energy' },
+  { genre: 'Trap', similar: ['Drill', 'Cloud Rap', 'Mumble Rap'], blends: ['R&B', 'Pop', 'EDM'], vibe: 'hi-hats, 808s, melodic or hard' },
+  { genre: 'Boom Bap', similar: ['Jazz Rap', 'East Coast Hip-Hop', 'Lo-Fi'], blends: ['Jazz', 'Soul', 'Funk'], vibe: 'sample-heavy, lyrical, head-nodding' },
+  { genre: 'Indie Rock', similar: ['Alternative Rock', 'Post-Punk Revival', 'Shoegaze'], blends: ['Folk', 'Pop', 'Psychedelia'], vibe: 'guitar-forward, DIY spirit' },
+  { genre: 'Post-Rock', similar: ['Math Rock', 'Ambient', 'Shoegaze'], blends: ['Classical', 'Electronic', 'Metal'], vibe: 'instrumental, dynamic builds, cinematic' },
+  { genre: 'Neo-Soul', similar: ['Contemporary R&B', 'Alternative R&B', 'PBR&B'], blends: ['Jazz', 'Hip-Hop', 'Funk'], vibe: 'soulful, organic, introspective' },
+  { genre: 'Dream Pop', similar: ['Shoegaze', 'Indie Pop', 'Ethereal Wave'], blends: ['Ambient', 'Synth-Pop', 'Folk'], vibe: 'hazy, reverb-soaked, melodic' },
+  { genre: 'Progressive Metal', similar: ['Djent', 'Mathcore', 'Technical Death Metal'], blends: ['Classical', 'Jazz', 'Electronic'], vibe: 'complex structures, virtuosic, expansive' },
+  { genre: 'Afrobeats', similar: ['Afropop', 'Highlife', 'Afro-Fusion'], blends: ['R&B', 'Dancehall', 'Electronic'], vibe: 'infectious rhythms, West African roots' },
+  { genre: 'Jazz Fusion', similar: ['Acid Jazz', 'Nu-Jazz', 'Smooth Jazz'], blends: ['Rock', 'Funk', 'Latin'], vibe: 'improvisational, rhythmically complex' },
+  { genre: 'Ambient', similar: ['Drone', 'Downtempo', 'Electroacoustic'], blends: ['Classical', 'IDM', 'Post-Rock'], vibe: 'textural, atmospheric, immersive' },
+  { genre: 'Alt-Country', similar: ['Americana', 'Country Rock', 'Outlaw Country'], blends: ['Folk', 'Rock', 'Blues'], vibe: 'roots-based, gritty, storytelling' },
+  { genre: 'Symphonic Metal', similar: ['Power Metal', 'Gothic Metal', 'Folk Metal'], blends: ['Classical', 'Opera', 'Progressive Metal'], vibe: 'orchestral grandeur, operatic vocals' },
+];
+
+/* ── GENRE KEYS (expanded) ── */
+const GENRE_KEYS = {
+  'electronic': 'electronic', 'edm': 'electronic', 'techno': 'electronic',
+  'house': 'electronic', 'trance': 'electronic', 'ambient': 'electronic',
+  'drum and bass': 'electronic', 'drum & bass': 'electronic', 'dnb': 'electronic',
+  'dubstep': 'electronic', 'garage': 'electronic', 'breakbeat': 'electronic',
+  'idm': 'electronic', 'glitch': 'electronic', 'future bass': 'electronic',
+  'hip hop': 'hiphop', 'hip-hop': 'hiphop', 'rap': 'hiphop', 'trap': 'hiphop',
+  'drill': 'hiphop', 'boom bap': 'hiphop', 'lo-fi': 'hiphop', 'phonk': 'hiphop',
+  'emo rap': 'hiphop', 'cloud rap': 'hiphop',
+  'pop': 'pop', 'synth-pop': 'pop', 'indie pop': 'pop', 'electropop': 'pop',
+  'dream pop': 'pop', 'art pop': 'pop', 'k-pop': 'pop', 'dance-pop': 'pop',
+  'rock': 'rock', 'indie rock': 'rock', 'alternative': 'rock', 'grunge': 'rock',
+  'shoegaze': 'rock', 'post-rock': 'rock', 'progressive rock': 'rock',
+  'psychedelic rock': 'rock', 'math rock': 'rock', 'noise rock': 'rock',
+  'jazz': 'jazz', 'blues': 'jazz', 'bebop': 'jazz', 'acid jazz': 'jazz',
+  'nu-jazz': 'jazz', 'jazz fusion': 'jazz', 'swing': 'jazz',
+  'classical': 'classical', 'orchestral': 'classical', 'neo-classical': 'classical',
+  'baroque': 'classical', 'minimalism': 'classical', 'contemporary classical': 'classical',
+  'r&b': 'rnb', 'rnb': 'rnb', 'soul': 'rnb', 'neo-soul': 'rnb',
+  'funk': 'rnb', 'gospel': 'rnb', 'motown': 'rnb',
+  'country': 'country', 'bluegrass': 'country', 'americana': 'country',
+  'alt-country': 'country', 'country rock': 'country', 'honky tonk': 'country',
+  'metal': 'metal', 'heavy metal': 'metal', 'death metal': 'metal',
+  'black metal': 'metal', 'thrash metal': 'metal', 'doom metal': 'metal',
+  'power metal': 'metal', 'metalcore': 'metal', 'djent': 'metal',
+  'folk': 'folk', 'indie folk': 'folk', 'celtic': 'folk',
+  'folk rock': 'folk', 'freak folk': 'folk', 'singer-songwriter': 'folk',
+};
+
+function genreKey(g) {
+  if (!g) return 'default';
+  const lc = g.toLowerCase();
+  for (const [k, v] of Object.entries(GENRE_KEYS)) {
+    if (lc.includes(k)) return v;
+  }
+  return 'default';
+}
+
+function initials(name) {
+  return name.split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('');
+}
+
+/* ── BUILD GENRE TREE ── */
+function buildGenreTree() {
+  const container = document.getElementById('genre-tree-container');
+  container.innerHTML = '';
+  GENRE_HIERARCHY.forEach(genre => {
+    const card = document.createElement('div');
+    card.className = 'genre-tree-card';
+    const subGroupsHTML = genre.subGroups.map(sg => `
+      <div class="sub-group">
+        <div class="sub-group-label">${sg.label}</div>
+        <div class="sub-group-tags">
+          ${sg.tags.map(t => `<span class="sub-group-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+    card.innerHTML = `
+      <div class="genre-tree-head">
+        <span class="genre-tree-dot" style="background:${genre.color}"></span>
+        <span class="genre-tree-name">${genre.label}</span>
+      </div>
+      <div class="genre-tree-body">${subGroupsHTML}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/* ── BUILD RELATIONSHIP TABLE ── */
+function buildRelTable() {
+  const tbody = document.getElementById('rel-table-body');
+  tbody.innerHTML = '';
+  GENRE_RELATIONS.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.genre}</td>
+      <td><div class="rel-tags">${r.similar.map(s => `<span class="rel-tag">${s}</span>`).join('')}</div></td>
+      <td><div class="rel-tags">${r.blends.map(s => `<span class="rel-tag">${s}</span>`).join('')}</div></td>
+      <td>${r.vibe}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ── ARTISTS STATE ── */
+let artists = JSON.parse(localStorage.getItem('genre_artists') || '[]');
+let analyzing = false;
+
+function save() {
+  localStorage.setItem('genre_artists', JSON.stringify(artists));
+}
+
+function setStep(n) {
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById(`step${i}`);
+    if (i < n) { el.className = 'step-line done'; }
+    else if (i === n) { el.className = 'step-line active'; }
+    else { el.className = 'step-line'; }
+  }
+}
+
+function showError(msg) {
+  const box = document.getElementById('error-box');
+  document.getElementById('error-msg').textContent = msg;
+  box.style.display = 'flex';
+  setTimeout(() => { box.style.display = 'none'; }, 6000);
+}
+
+function setLoading(on) {
+  analyzing = on;
+  document.getElementById('loading').style.display = on ? 'block' : 'none';
+  const btn = document.getElementById('analyze-btn');
+  btn.disabled = on;
+  if (!on) {
+    btn.innerHTML = `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14M3.636 3.636l1.06 1.06M11.304 11.304l1.06 1.06M3.636 12.364l1.06-1.06M11.304 4.696l1.06-1.06"/></svg>Analyze`;
+  } else {
+    btn.textContent = 'Analyzing…';
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  const hero = document.querySelector('.hero');
+  const countDisplay = document.getElementById('count-display');
+  const container = document.getElementById('cards-container');
+  const meta = document.getElementById('grid-meta');
+
+  if (artists.length === 0) {
+    grid.style.display = 'none';
+    empty.style.display = 'block';
+    hero.style.paddingBottom = '4rem';
+    countDisplay.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  grid.style.display = 'block';
+  hero.style.paddingBottom = '2rem';
+  countDisplay.style.display = 'inline';
+  countDisplay.textContent = `${artists.length} artist${artists.length !== 1 ? 's' : ''}`;
+  meta.textContent = `${artists.length} profiles`;
+
+  container.innerHTML = '';
+  artists.forEach((a, idx) => {
+    const gk = genreKey(a.genre);
+    const conf = a.confidence || 80;
+    const delay = idx * 60;
+
+    const card = document.createElement('div');
+    card.className = 'artist-card';
+    card.style.animationDelay = `${delay}ms`;
+
+    const subTags = (a.subGenres || []).map(s => `<span class="sub-tag">${s}</span>`).join('');
+    const ytHref = a.url || '#';
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="avatar avatar-${gk}">${initials(a.name)}</div>
+        <div class="card-title-block">
+          <div class="artist-name">${a.name}</div>
+          <a class="yt-link artist-channel" href="${ytHref}" target="_blank" rel="noopener">
+            ${a.channel || 'YouTube'}
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H5M10 2v5"/></svg>
+          </a>
+        </div>
+      </div>
+      <span class="genre-badge genre-${gk}">
+        <span class="genre-dot"></span>
+        ${a.genre}
+      </span>
+      <div class="confidence-row">
+        <span>Genre confidence</span>
+        <span>${conf}%</span>
+      </div>
+      <div class="confidence-bar-track">
+        <div class="confidence-bar-fill bar-${gk}" style="width:0%" data-target="${conf}"></div>
+      </div>
+      ${subTags ? `<div class="sub-genres">${subTags}</div>` : ''}
+      <div class="card-desc">${a.description}</div>
+      <div class="card-source">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="10" height="10" rx="2"/><path d="M1 4h10"/><path d="M4 1v3"/><path d="M8 1v3"/></svg>
+        analyzed ${a.date}
+      </div>
+    `;
+
+    container.appendChild(card);
+
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        const fill = card.querySelector('.confidence-bar-fill');
+        if (fill) fill.style.width = conf + '%';
+      }, 100 + delay);
+    });
+  });
+}
+
+async function analyze() {
+  if (analyzing) return;
+
+  const urlInput = document.getElementById('url-input');
+  const url = urlInput.value.trim();
+
+  if (!url) { showError('Paste a YouTube URL first.'); return; }
+
+  const ytPattern = /youtube\.com|youtu\.be/i;
+  if (!ytPattern.test(url)) {
+    showError("That doesn't look like a YouTube link. Try youtube.com/watch?v=... or youtu.be/...");
+    return;
+  }
+
+  document.getElementById('error-box').style.display = 'none';
+  setLoading(true);
+  setStep(1);
+
+  const stepTimers = [
+    setTimeout(() => setStep(2), 900),
+    setTimeout(() => setStep(3), 2000),
+    setTimeout(() => setStep(4), 3400),
+    setTimeout(() => setStep(5), 4800),
+  ];
+
+  const prompt = `You are a music genre expert analyzing YouTube content to determine an artist's dominant genre.
+
+The user has provided this YouTube URL: ${url}
+
+Your task:
+1. Identify the artist/musician from the URL (channel name, video title context, etc.)
+2. Based on everything you know about this artist, their YouTube channel, their videos, their music style, comments people make about their music, and music journalism — determine their DOMINANT genre.
+3. Return ONLY a JSON object (no markdown fences, no explanation outside the JSON).
+
+Return this exact JSON shape:
+{
+  "name": "Artist full name",
+  "channel": "YouTube channel name or handle",
+  "genre": "Primary genre (e.g. Electronic, Hip-Hop, Neo-Soul, Indie Pop)",
+  "confidence": 85,
+  "subGenres": ["sub-style 1", "sub-style 2", "sub-style 3"],
+  "description": "2-3 sentence description of this artist's sonic identity, what defines their sound, and what makes their genre classification accurate. Be specific and insightful.",
+  "url": "${url}"
+}
+
+Rules:
+- confidence is an integer 50-99 reflecting how clearly dominant the genre is
+- subGenres should be 2-4 specific sub-styles or adjacent genres
+- If you genuinely cannot identify the artist from the URL alone, still do your best using context clues from the URL structure, channel name patterns, etc.
+- description must be specific to THIS artist, not generic
+- genre should be a clean, recognized genre name`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        tools: [{ type: "web_search_20250305", name: "web_search" }],
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    stepTimers.forEach(clearTimeout);
+    setStep(5);
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err?.error?.message || `API error ${response.status}`);
+    }
+
+    const data = await response.json();
+    const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n');
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('Could not parse artist data from response.');
+
+    let clean = jsonMatch[0].replace(/```json|```/g, '').trim();
+    const artist = JSON.parse(clean);
+    if (!artist.name || !artist.genre) throw new Error('Incomplete artist data returned.');
+
+    artist.date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    artist.url = artist.url || url;
+
+    const exists = artists.findIndex(a => a.name.toLowerCase() === artist.name.toLowerCase());
+    if (exists >= 0) { artists[exists] = artist; } else { artists.unshift(artist); }
+
+    save();
+    urlInput.value = '';
+    setLoading(false);
+    renderGrid();
+
+  } catch (err) {
+    stepTimers.forEach(clearTimeout);
+    setLoading(false);
+    showError(err.message || 'Analysis failed. Check the URL and try again.');
+    console.error(err);
+  }
+}
+
+function clearAll() {
+  if (!confirm('Remove all artist profiles?')) return;
+  artists = [];
+  save();
+  renderGrid();
+}
+
+document.getElementById('url-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') analyze();
+});
+
+buildGenreTree();
+buildRelTable();
+renderGrid();
+</script>
+</body>
+</html>
+HTMLEOF
+echo "Done"
